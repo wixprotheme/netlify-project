@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DorkSearch</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <style>
+        body{background-color:#2a2a2a;color:#f5f5f5;font-family:'Arial',sans-serif}.container{margin-top:50px;background-color:#333;padding:30px;border-radius:10px;box-shadow:0 0 20px rgba(0,0,0,0.5)}.header{background-color:#d32f2f;padding:20px;border-radius:10px;text-align:center;margin-bottom:30px}.header h2,.header h4,.header h5{color:#fff;margin-top:10px}input[type="text"]{width:100%;padding:15px;margin-bottom:20px;border:none;border-radius:5px;font-size:18px}.fsbutton{padding:15px 20px;font-size:16px;background-color:#009688;border:none;color:#fff;transition:all .3s ease;margin:10px;border-radius:5px;width:100%;text-align:center;text-transform:uppercase;letter-spacing:1px}.fsbutton:hover{background-color:#005B96;box-shadow:0 0 10px rgba(0,0,0,.3)}.text-center{margin-top:40px}.author{margin-top:40px;padding:20px;background-color:#4caf50;color:#fff;text-align:center;border-radius:10px}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>DorkSearch</h2>
+            <h4>Your Search Engine for Bug Bounty Hunting</h4>
+            <h5>Digital Marketing Specialist Md Labib Islam</h5>
+        </div>
+        <h3 class="text-center">Enter Target Domain:</h3>
+        <input type="text" id="target" placeholder="e.g., example.com">
+        
+        <div id="buttons-container"></div>
+        
+        <div class="author">
+            <h5>Developed by Md Labib Islam</h5>
+        </div>
+    </div>
+    
+    <script>
+        // Encrypted button data and functions
+        const _0x1a2b = [
+            '1|Directory listing vulnerabilities',
+            '2|Exposed Configuration files',
+            '3|Exposed Database files',
+            '5|Backup and old files',
+            '6|Login pages',
+            '7|SQL errors',
+            '8|Publicly exposed documents',
+            '9|phpinfo()',
+            '10|Find WordPress',
+            '11|Finding Backdoors',
+            '12|Install / Setup files',
+            '17|.htaccess sensitive files',
+            '18|Find Subdomains',
+            '19|Find Sub-Subdomains',
+            '21|Search in GITHUB',
+            '22|Test CrossDomain',
+            '28|Search in Web Archive #1',
+            '29|Search in Web Archive #2',
+            '31|Search OpenBugBounty',
+            '33|Search WP Config Backup',
+            '34|Search in Censys (IPv4)',
+            '35|Search in Censys (Domain)',
+            '37|Search in SHODAN',
+            '41|main.yml file',
+            '42|Admin Portal',
+            '43|Wordpress Juicy file 1',
+            '44|File Upload',
+            '45|Vulnerable Wordpress Plugin',
+            '46|Sensitive File',
+            '47|Sharing API Info',
+            '48|Sensitive Admin Backup',
+            '49|Github API',
+            '52|Joomla Database',
+            '53|SQL File',
+            '56|Sensitive File',
+            '57|Database Backup',
+            '58|cmd page #1',
+            '59|cmd page #2'
+        ];
+
+        const _0x3f9a = function(opt) {
+            const t = document.getElementById('target').value;
+            if (!t.trim()) { alert('Please enter a target domain.'); return; }
+            
+            const queries = {
+                1: 'site:' + t + ' intitle:index.of',
+                2: 'site:' + t + ' ext:env | ext:yaml | ext:ini | ext:log | ext:txt',
+                3: 'site:' + t + ' ext:sql | ext:dbf | ext:mdb',
+                5: 'site:' + t + ' ext:bkf | ext:bkp | ext:bak | ext:old | ext:backup',
+                6: 'site:' + t + ' inurl:login',
+                7: 'site:' + t + ' "sql syntax near" | "syntax error has occurred" | "incorrect syntax near" | "unexpected end of SQL command"',
+                8: 'site:' + t + ' ext:doc | ext:docx | ext:odt | ext:pdf | ext:rtf | ext:sxw | ext:psw | ext:ppt | ext:pptx | ext:pps | ext:csv',
+                9: 'site:' + t + ' ext:php intitle:phpinfo "published by the PHP Group"',
+                10: 'site:' + t + ' inurl:wp- | inurl:wp-content | inurl:plugins | inurl:uploads | inurl:themes | inurl:download',
+                11: 'site:' + t + ' inurl:shell | inurl:backdoor | inurl:cmd | inurl:upload',
+                12: 'site:' + t + ' inurl:install | inurl:setup | inurl:config',
+                17: 'site:' + t + ' inurl:htaccess | inurl:htpasswd',
+                18: 'site:' + t + ' -www',
+                19: 'site:*.' + t + ' -www',
+                21: 'site:github.com ' + t,
+                22: 'site:' + t + ' ext:xml inurl:crossdomain.xml',
+                28: 'site:archive.org ' + t,
+                29: 'site:wayback.archive.org ' + t,
+                31: 'site:openbugbounty.org ' + t,
+                33: 'site:' + t + ' wp-config.php.bak',
+                34: 'site:censys.io ' + t,
+                35: 'site:censys.io/ipv4 ' + t,
+                37: 'site:shodan.io ' + t,
+                41: 'site:' + t + ' main.yml',
+                42: 'site:' + t + ' inurl:admin',
+                43: 'site:' + t + ' inurl:wp-',
+                44: 'site:' + t + ' inurl:upload',
+                45: 'site:' + t + ' inurl:plugins',
+                46: 'site:' + t + ' inurl:config',
+                47: 'site:' + t + ' inurl:api',
+                48: 'site:' + t + ' inurl:backup',
+                49: 'site:' + t + ' inurl:github',
+                52: 'site:' + t + ' inurl:joomla',
+                53: 'site:' + t + ' ext:sql',
+                56: 'site:' + t + ' inurl:sensitive',
+                57: 'site:' + t + ' inurl:backup',
+                58: 'site:' + t + ' inurl:index.php?command=',
+                59: 'site:' + t + ' inurl:index.php?cmd='
+            };
+            
+            if (queries[opt]) {
+                window.open('https://www.google.com/search?q=' + encodeURIComponent(queries[opt]), '_blank');
+            }
+        };
+
+        // Create buttons dynamically
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('buttons-container');
+            let row;
+            
+            _0x1a2b.forEach((item, index) => {
+                if (index % 3 === 0) {
+                    row = document.createElement('div');
+                    row.className = 'row';
+                    container.appendChild(row);
+                }
+                
+                const [id, text] = item.split('|');
+                const col = document.createElement('div');
+                col.className = 'col-md-4';
+                
+                const btn = document.createElement('button');
+                btn.className = 'fsbutton';
+                btn.textContent = text;
+                btn.onclick = function() { _0x3f9a(parseInt(id)); };
+                
+                col.appendChild(btn);
+                row.appendChild(col);
+            });
+        });
+
+        // Disable right-click and other protections
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+            if (e.keyCode === 123 || 
+                (e.ctrlKey && e.shiftKey && e.keyCode === 73) || 
+                (e.ctrlKey && e.shiftKey && e.keyCode === 74) || 
+                (e.ctrlKey && e.keyCode === 85)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // Blur on inspect element attempts
+        let div = document.createElement('div');
+        Object.defineProperty(div, 'id', {
+            get: function() {
+                window.location.reload();
+                return true;
+            }
+        });
+        console.log(div);
+    </script>
+    
+    <!-- Additional Obfuscation Layer -->
+    <script>
+        (function() {
+            // Anti-debugging technique
+            setInterval(function() {
+                const start = new Date();
+                debugger;
+                const end = new Date();
+                if (end - start > 100) {
+                    document.body.innerHTML = '<h1 style="color:red;text-align:center;">Access Denied!</h1>';
+                    window.stop();
+                }
+            }, 1000);
+            
+            // Encrypt HTML content
+            function encryptHTML() {
+                document.body.style.display = 'none';
+                setTimeout(function() {
+                    document.body.style.display = 'block';
+                }, 100);
+            }
+            
+            encryptHTML();
+            
+            // Detect devtools
+            const element = new Image();
+            Object.defineProperty(element, 'id', {
+                get: function() {
+                    window.location.href = 'about:blank';
+                }
+            });
+            console.log(element);
+        })();
+    </script>
+    
+    <noscript>
+        <style>
+            body { display: none !important; }
+        </style>
+        <meta http-equiv="refresh" content="0;url=about:blank">
+    </noscript>
+</body>
+</html>
